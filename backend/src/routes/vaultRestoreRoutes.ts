@@ -33,7 +33,7 @@ type VaultGoalCode = typeof VAULT_RESTORE_GOAL_CODE | typeof VAULT_BACKUP_GOAL_C
 const baseLabel = (): string => {
   const explicit = process.env.VAULT_RESTORE_LABEL;
   if (explicit) return explicit;
-  const service = process.env.SERVICE_NAME ?? 'ESSI Studio';
+  const service = process.env.SERVICE_NAME ?? 'OpenCrMS';
   const domain = (() => {
     try {
       return new URL(process.env.PUBLIC_DOMAIN ?? 'https://localhost').host;

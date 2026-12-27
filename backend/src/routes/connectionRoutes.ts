@@ -122,12 +122,16 @@ router.route('/:connectionId')
       const agent = await getAgent({ tenantId });
       const connection = await agent.didcomm.connections.findById(connectionId);
 
-      if (!connection) {
-        res.status(404).json({ success: false, message: `Connection with ID ${connectionId} not found` });
-        return;
+      if (connection) {
+        await agent.didcomm.connections.deleteById(connectionId);
+      } else {
+        const oobRecord = await agent.didcomm.oob.findById(connectionId);
+        if (!oobRecord) {
+          res.status(404).json({ success: false, message: `Connection with ID ${connectionId} not found` });
+          return;
+        }
+        await agent.didcomm.oob.deleteById(connectionId);
       }
-
-      await agent.didcomm.connections.deleteById(connectionId);
 
       res.status(200).json({ success: true, message: 'Connection deleted' });
     } catch (error: any) {
@@ -155,8 +159,8 @@ router.route('/invitation')
       const agent = await getAgent({ tenantId });
 
       // Credo 0.6 removed label from agent config — must pass per-invitation.
-      // Fall back to tenant label or 'ESSI Studio' so the wallet shows a name.
-      const invitationLabel = label || await getTenantLabel(tenantId) || 'ESSI Studio';
+      // Fall back to tenant label or 'OpenCrMS' so the wallet shows a name.
+      const invitationLabel = label || await getTenantLabel(tenantId) || 'OpenCrMS';
       const { outOfBandInvitation } = await agent.didcomm.oob.createInvitation({
         multiUseInvitation: true,
         label: invitationLabel,

@@ -852,7 +852,7 @@ export default function CredentialDefinitionsPage() {
                   overlay?.meta?.description ||
                   obAchievementDesc ||
                   'OpenBadge v3 credential',
-                issuer: overlay?.meta?.issuer || process.env.NEXT_PUBLIC_ISSUER_NAME || 'ESSI Studio',
+                issuer: overlay?.meta?.issuer || process.env.NEXT_PUBLIC_ISSUER_NAME || 'OpenCrMS',
                 credential_type: 'openbadge_v3',
               },
             }

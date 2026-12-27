@@ -3,7 +3,7 @@
   "credential_endpoint": "https://issuer.example.com/issuers/9b2f0c0e-abcd-4ef0-9876-1234567890ab/credential",
   "token_endpoint": "https://issuer.example.com/issuers/9b2f0c0e-abcd-4ef0-9876-1234567890ab/token",
   "authorization_server": "https://issuer.example.com/issuers/9b2f0c0e-abcd-4ef0-9876-1234567890ab",
-  "display": [{ "name": "ESSI Studio Reference Issuer", "locale": "en" }],
+  "display": [{ "name": "OpenCrMS Reference Issuer", "locale": "en" }],
   "credential_configurations_supported": {
     "UniversityDegree_AnonCreds": {
       "format": "anoncreds",

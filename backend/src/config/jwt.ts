@@ -49,15 +49,22 @@ const getCookieDomain = (): string | undefined => {
   try {
     const url = new URL(frontendUrl);
     const hostname = url.hostname;
-    // For subdomains like essi.studio, set domain to .essi.studio
-    // This allows cookies to be shared across api.essi.studio and essi.studio
+
+    // IP addresses cannot have a domain cookie attribute — let the browser use the default
+    if (/^[\d.]+$/.test(hostname) || hostname === 'localhost') {
+      console.log('[JWT Config] IP/localhost detected, cookie domain will be undefined');
+      return undefined;
+    }
+
+    // For named domains (e.g. api.essi.studio) set domain to .essi.studio so the
+    // cookie is shared across subdomains
     const parts = hostname.split('.');
     if (parts.length >= 2) {
-      // Get the last two parts (e.g., essi.studio from www.essi.studio)
       const domain = '.' + parts.slice(-2).join('.');
       console.log('[JWT Config] Cookie domain set to:', domain);
       return domain;
     }
+
     console.log('[JWT Config] Could not parse domain from hostname:', hostname);
     return undefined;
   } catch (e) {
@@ -67,14 +74,19 @@ const getCookieDomain = (): string | undefined => {
 };
 
 // Cookie configuration for refresh tokens
+// COOKIE_SECURE can be set to "false" to allow HTTP (e.g. local network access without TLS)
+const cookieSecure = process.env.COOKIE_SECURE !== undefined
+  ? process.env.COOKIE_SECURE !== 'false'
+  : process.env.NODE_ENV === 'production';
+
 const cookieDomain = getCookieDomain();
 export const cookieConfig = {
-  httpOnly: true,           // Prevents JavaScript access (XSS protection)
-  secure: process.env.NODE_ENV === 'production',  // HTTPS only in production
-  sameSite: 'lax' as const, // 'lax' allows cookie on same-site navigations (better than 'strict' for refresh)
-  path: '/',                // Send cookie with all requests to allow refresh
-  maxAge: 7 * 24 * 60 * 60 * 1000,  // 7 days in milliseconds
-  domain: cookieDomain, // Set domain for cross-subdomain cookie sharing
+  httpOnly: true,
+  secure: cookieSecure,
+  sameSite: 'lax' as const,
+  path: '/',
+  maxAge: 7 * 24 * 60 * 60 * 1000,  // 7 days
+  domain: cookieDomain,
 } as const;
 
 console.log('[JWT Config] Full cookie config:', JSON.stringify(cookieConfig, null, 2));

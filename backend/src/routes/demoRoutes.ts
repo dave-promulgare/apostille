@@ -588,7 +588,7 @@ async function ensureDemoVerifier(agent: any): Promise<string> {
   } catch {
     await api.createVerifier({
       verifierId: DEMO_VERIFIER_ID,
-      clientMetadata: { client_name: 'Essi Studio Demo Verifier' },
+      clientMetadata: { client_name: 'OpenCrMS Demo Verifier' },
     });
   }
   return DEMO_VERIFIER_ID;

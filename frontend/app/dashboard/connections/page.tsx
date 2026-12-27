@@ -634,11 +634,6 @@ export default function ConnectionsPage() {
     });
   }, [connections, connSort, searchParams]);
 
-  // Compute stats
-  const totalConns = connections.length;
-  const activeConns = connections.filter(c => c.state === 'completed' || c.state === 'complete').length;
-  const kemReady = Object.values(kemStatuses).filter(s => s.ready).length;
-  const pendingConns = connections.filter(c => c.state !== 'completed' && c.state !== 'complete').length;
 
   return (
     <div>
@@ -658,21 +653,6 @@ export default function ConnectionsPage() {
         </div>
       </div>
 
-      {/* Stat grid */}
-      <div className="stat-grid" style={{ marginBottom: 20 }}>
-        {[
-          { label: 'Total', value: totalConns, foot: 'all peers' },
-          { label: 'Active', value: activeConns, foot: 'completed state' },
-          { label: 'KEM Encrypted', value: kemReady, foot: 'PQ-secure' },
-          { label: 'Pending', value: pendingConns, foot: 'awaiting response' },
-        ].map(s => (
-          <div key={s.label} className="stat">
-            <div className="stat-label">{s.label}</div>
-            <div className="stat-value" style={{ fontSize: 24, marginTop: 8 }}>{s.value}</div>
-            <div className="stat-foot">{s.foot}</div>
-          </div>
-        ))}
-      </div>
 
       {/* Invitation label input */}
       <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
@@ -959,7 +939,7 @@ export default function ConnectionsPage() {
                       value={newMessage}
                       onChange={(e) => setNewMessage(e.target.value)}
                       placeholder="Type your message here..."
-                      className="flex-1 text-text-primary p-3 border border-border-secondary rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+                      className="input flex-1"
                       disabled={isSendingMessage}
                     />
                     <button

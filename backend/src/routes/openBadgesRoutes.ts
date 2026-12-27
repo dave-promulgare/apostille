@@ -153,7 +153,7 @@ router.post('/credentials/issue', auth, async (req: Request, res: Response) => {
           to: recipientEmail,
           recipientName,
           achievementName: achievement.name,
-          issuerName: issuerName || process.env.ISSUER_NAME || 'Essi Studio',
+          issuerName: issuerName || process.env.ISSUER_NAME || 'OpenCrMS',
           credentialId: record.credential.id,
           imageUrl: achievement.image?.id || achievement.image,
         })

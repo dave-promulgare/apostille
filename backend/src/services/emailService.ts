@@ -42,9 +42,9 @@ export async function sendPasswordResetEmail(options: PasswordResetEmailOptions)
   const recipientName = options.recipientName || 'there'
 
   await mg.messages.create(domain, {
-    from: `Essi Studio <noreply@${domain}>`,
+    from: `OpenCrMS <noreply@${domain}>`,
     to: options.to,
-    subject: 'Reset Your Password - Essi Studio',
+    subject: 'Reset Your Password - OpenCrMS',
     html: `
 <!DOCTYPE html>
 <html>
@@ -66,7 +66,7 @@ export async function sendPasswordResetEmail(options: PasswordResetEmailOptions)
           Hi ${recipientName},
         </p>
         <p style="font-size: 16px; color: #555; margin: 0 0 20px; line-height: 1.6;">
-          We received a request to reset your password for your Essi Studio account. Click the button below to create a new password.
+          We received a request to reset your password for your OpenCrMS account. Click the button below to create a new password.
         </p>
         <div style="text-align: center; margin: 30px 0;">
           <a href="${options.resetUrl}" style="display: inline-block; padding: 14px 28px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600;">
@@ -87,7 +87,7 @@ export async function sendPasswordResetEmail(options: PasswordResetEmailOptions)
     <tr>
       <td style="padding: 20px 30px; text-align: center; background-color: #f9f9f9; border-top: 1px solid #eee;">
         <p style="font-size: 12px; color: #999; margin: 0;">
-          Essi Studio - Secure Credential Management Platform
+          OpenCrMS - Secure Credential Management Platform
         </p>
       </td>
     </tr>
@@ -95,7 +95,7 @@ export async function sendPasswordResetEmail(options: PasswordResetEmailOptions)
 </body>
 </html>
     `.trim(),
-    text: `Hi ${recipientName},\n\nWe received a request to reset your password for your Essi Studio account.\n\nClick the link below to reset your password:\n${options.resetUrl}\n\nThis link will expire in ${expiresIn} minutes.\n\nIf you didn't request a password reset, you can safely ignore this email.\n\n- Essi Studio Team`,
+    text: `Hi ${recipientName},\n\nWe received a request to reset your password for your OpenCrMS account.\n\nClick the link below to reset your password:\n${options.resetUrl}\n\nThis link will expire in ${expiresIn} minutes.\n\nIf you didn't request a password reset, you can safely ignore this email.\n\n- OpenCrMS Team`,
   })
 }
 

@@ -1,4 +1,4 @@
-# Docker Compose for ESSI Studio - Production
+# Docker Compose for OpenCrMS - Production
 #
 # IMPORTANT: Create a .env file with required credentials before running.
 # See .env.example for required variables.
@@ -26,7 +26,7 @@ services:
 
   # Express backend service
   backend:
-    image: esse_studio/backend:latest
+    image: opencrms/backend:latest
     platform: linux/amd64
     ports:
       - "3001:3001"  # Agent port
@@ -60,7 +60,7 @@ services:
   # Next.js frontend service
   # Note: NEXT_PUBLIC_API_URL is injected at container startup (not build time)
   frontend:
-    image: esse_studio/frontend:latest
+    image: opencrms/frontend:latest
     platform: linux/amd64
     ports:
       - "3000:3000"

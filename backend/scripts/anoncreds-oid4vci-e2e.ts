@@ -2,7 +2,7 @@
  * AnonCreds OID4VCI end-to-end interop harness.
  *
  * Spins up an in-process Credo holder agent (Askar + AnonCreds + Node
- * transport), then drives the full issuance flow against a live ESSI Studio
+ * transport), then drives the full issuance flow against a live OpenCrMS
  * issuer at TEST_API_URL.
  *
  * This is the canonical proof of correctness for the wire protocol defined
